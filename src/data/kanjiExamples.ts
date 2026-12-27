@@ -1,0 +1,140 @@
+export interface BalancedKanjiExample {
+  ja: string;
+  reading: string;
+  romaji: string;
+  meaning: string;
+  audioText: string;
+  readingType: 'Kun' | 'On';
+}
+
+const ex = (
+  readingType: 'Kun' | 'On',
+  ja: string,
+  reading: string,
+  romaji: string,
+  meaning: string
+): BalancedKanjiExample => ({
+  readingType,
+  ja,
+  reading,
+  romaji,
+  meaning,
+  audioText: reading,
+});
+
+/**
+ * Balanced everyday N5 compound examples for ALL 103 Kanji:
+ * - 94 Kanji with both Kun & On readings → 1 [Kun] + 1 [On] example.
+ * - 9 On-only Kanji (百, 万, 週, 毎, 午, 駅, 校, 電, 気) → 2 [On] examples.
+ */
+export const BALANCED_KANJI_EXAMPLES: Record<string, BalancedKanjiExample[]> = {
+  // Angka & Uang
+  '一': [ex('Kun', '一つ', 'ひとつ', 'hitotsu', 'satu buah'), ex('On', '一月', 'いちがつ', 'ichigatsu', 'Januari')],
+  '二': [ex('Kun', '二つ', 'ふたつ', 'futatsu', 'dua buah'), ex('On', '二月', 'にがつ', 'nigatsu', 'Februari')],
+  '三': [ex('Kun', '三つ', 'みっつ', 'mittsu', 'tiga buah'), ex('On', '三月', 'さんがつ', 'sangatsu', 'Maret')],
+  '四': [ex('Kun', '四つ', 'よっつ', 'yottsu', 'empat buah'), ex('On', '四月', 'しがつ', 'shigatsu', 'April')],
+  '五': [ex('Kun', '五つ', 'いつつ', 'itsutsu', 'lima buah'), ex('On', '五月', 'ごがつ', 'gogatsu', 'Mei')],
+  '六': [ex('Kun', '六つ', 'むっつ', 'muttsu', 'enam buah'), ex('On', '六月', 'ろくがつ', 'rokugatsu', 'Juni')],
+  '七': [ex('Kun', '七つ', 'ななつ', 'nanatsu', 'tujuh buah'), ex('On', '七月', 'しちがつ', 'shichigatsu', 'Juli')],
+  '八': [ex('Kun', '八つ', 'やっつ', 'yattsu', 'delapan buah'), ex('On', '八月', 'はちがつ', 'hachigatsu', 'Agustus')],
+  '九': [ex('Kun', '九つ', 'ここのつ', 'kokonotsu', 'sembilan buah'), ex('On', '九月', 'くがつ', 'kugatsu', 'September')],
+  '十': [ex('Kun', '十', 'とお', 'tō', 'sepuluh (hitung)'), ex('On', '十月', 'じゅうがつ', 'jūgatsu', 'Oktober')],
+  '百': [ex('On', '百円', 'ひゃくえん', 'hyakuen', '100 yen'), ex('On', '三百', 'さんびゃく', 'sanbyaku', 'tiga ratus')],
+  '千': [ex('Kun', '千草', 'ちぐさ', 'chigusa', 'berbagai rumput'), ex('On', '千円', 'せんえん', 'sen’en', '1.000 yen')],
+  '万': [ex('On', '一万', 'いちまん', 'ichiman', 'sepuluh ribu'), ex('On', '万円', 'まんえん', 'man’en', 'puluhan ribu yen')],
+  '円': [ex('Kun', '円い', 'まるい', 'marui', 'bulat'), ex('On', '百円', 'ひゃくえん', 'hyakuen', '100 yen')],
+  // Waktu & Kalender
+  '時': [ex('Kun', '時々', 'ときどき', 'tokidoki', 'kadang-kadang'), ex('On', '時間', 'じかん', 'jikan', 'waktu / jam')],
+  '分': [ex('Kun', '分かる', 'わかる', 'wakaru', 'mengerti'), ex('On', '五分', 'ごふん', 'gofun', 'lima menit')],
+  '半': [ex('Kun', '半ば', 'なかば', 'nakaba', 'pertengahan'), ex('On', '半分', 'はんぶん', 'hanbun', 'setengah bagian')],
+  '日': [ex('Kun', '日', 'ひ', 'hi', 'hari / matahari'), ex('On', '日本', 'にほん', 'nihon', 'Jepang')],
+  '月': [ex('Kun', '月', 'つき', 'tsuki', 'bulan (di langit)'), ex('On', '今月', 'こんげつ', 'kongetsu', 'bulan ini')],
+  '火': [ex('Kun', '火', 'ひ', 'hi', 'api'), ex('On', '火曜日', 'かようび', 'kayōbi', 'hari Selasa')],
+  '水': [ex('Kun', '水', 'みず', 'mizu', 'air'), ex('On', '水曜日', 'すいようび', 'suiyōbi', 'hari Rabu')],
+  '木': [ex('Kun', '木', 'き', 'ki', 'pohon'), ex('On', '木曜日', 'もくようび', 'mokuyōbi', 'hari Kamis')],
+  '金': [ex('Kun', 'お金', 'おかね', 'okane', 'uang'), ex('On', '金曜日', 'きんようび', 'kin’yōbi', 'hari Jumat')],
+  '土': [ex('Kun', '土', 'つち', 'tsuchi', 'tanah'), ex('On', '土曜日', 'どようび', 'doyōbi', 'hari Sabtu')],
+  '年': [ex('Kun', '年', 'とし', 'toshi', 'tahun / usia'), ex('On', '来年', 'らいねん', 'rainen', 'tahun depan')],
+  '週': [ex('On', '今週', 'こんしゅう', 'konshū', 'minggu ini'), ex('On', '来週', 'らいしゅう', 'raishū', 'minggu depan')],
+  '今': [ex('Kun', '今', 'いま', 'ima', 'sekarang'), ex('On', '今月', 'こんげつ', 'kongetsu', 'bulan ini')],
+  '先': [ex('Kun', '先', 'さき', 'saki', 'depan / lebih dulu'), ex('On', '先生', 'せんせい', 'sensei', 'guru')],
+  '来': [ex('Kun', '来る', 'くる', 'kuru', 'datang'), ex('On', '来年', 'らいねん', 'rainen', 'tahun depan')],
+  '毎': [ex('On', '毎日', 'まいにち', 'mainichi', 'setiap hari'), ex('On', '毎週', 'まいしゅう', 'maishū', 'setiap minggu')],
+  '午': [ex('On', '午前', 'ごぜん', 'gozen', 'pagi (AM)'), ex('On', '午後', 'ごご', 'gogo', 'siang/sore (PM)')],
+  '前': [ex('Kun', '前', 'まえ', 'mae', 'depan / sebelum'), ex('On', '午前', 'ごぜん', 'gozen', 'pagi (AM)')],
+  '後': [ex('Kun', '後ろ', 'うしろ', 'ushiro', 'belakang'), ex('On', '午後', 'ごご', 'gogo', 'siang/sore (PM)')],
+  // Orang & Tubuh
+  '人': [ex('Kun', '人', 'ひと', 'hito', 'orang'), ex('On', '日本人', 'にほんじん', 'nihonjin', 'orang Jepang')],
+  '父': [ex('Kun', '父', 'ちち', 'chichi', 'ayah (sendiri)'), ex('On', '祖父', 'そふ', 'sofu', 'kakek')],
+  '母': [ex('Kun', '母', 'はは', 'haha', 'ibu (sendiri)'), ex('On', '祖母', 'そぼ', 'sobo', 'nenek')],
+  '兄': [ex('Kun', '兄', 'あに', 'ani', 'kakak laki-laki'), ex('On', '兄弟', 'きょうだい', 'kyōdai', 'saudara kandung')],
+  '姉': [ex('Kun', '姉', 'あね', 'ane', 'kakak perempuan'), ex('On', '姉妹', 'しまい', 'shimai', 'saudara perempuan')],
+  '弟': [ex('Kun', '弟', 'おとうと', 'otōto', 'adik laki-laki'), ex('On', '兄弟', 'きょうだい', 'kyōdai', 'saudara kandung')],
+  '妹': [ex('Kun', '妹', 'いもうと', 'imōto', 'adik perempuan'), ex('On', '姉妹', 'しまい', 'shimai', 'saudara perempuan')],
+  '子': [ex('Kun', '子供', 'こども', 'kodomo', 'anak-anak'), ex('On', '女子', 'じょし', 'joshi', 'perempuan / putri')],
+  '女': [ex('Kun', '女の人', 'おんなのひと', 'onna no hito', 'wanita'), ex('On', '女性', 'じょせい', 'josei', 'kaum wanita')],
+  '男': [ex('Kun', '男の人', 'おとこのひと', 'otoko no hito', 'pria'), ex('On', '男性', 'だんせい', 'dansei', 'kaum pria')],
+  '友': [ex('Kun', '友達', 'ともだち', 'tomodachi', 'teman'), ex('On', '友人', 'ゆうじん', 'yūjin', 'sahabat')],
+  '名': [ex('Kun', '名前', 'なまえ', 'namae', 'nama'), ex('On', '有名', 'ゆうめい', 'yūmei', 'terkenal')],
+  '目': [ex('Kun', '目', 'め', 'me', 'mata'), ex('On', '目的', 'もくてき', 'mokuteki', 'tujuan')],
+  '耳': [ex('Kun', '耳', 'みみ', 'mimi', 'telinga'), ex('On', '耳鼻科', 'じびか', 'jibika', 'poli THT')],
+  '口': [ex('Kun', '口', 'くち', 'kuchi', 'mulut'), ex('On', '人口', 'じんこう', 'jinkō', 'jumlah penduduk')],
+  '手': [ex('Kun', '手紙', 'てがみ', 'tegami', 'surat'), ex('On', '歌手', 'かしゅ', 'kashu', 'penyanyi')],
+  '足': [ex('Kun', '足', 'あし', 'ashi', 'kaki'), ex('On', '一足', 'いっそく', 'issoku', 'sepasang sepatu')],
+  // Arah, Tempat, Negara & Alam
+  '上': [ex('Kun', '上', 'うえ', 'ue', 'atas'), ex('On', '上手', 'じょうず', 'jōzu', 'mahir / pandai')],
+  '下': [ex('Kun', '下', 'した', 'shita', 'bawah'), ex('On', '地下鉄', 'ちかてつ', 'chikatetsu', 'kereta bawah tanah')],
+  '左': [ex('Kun', '左', 'ひだり', 'hidari', 'kiri'), ex('On', '左右', 'さゆう', 'sayū', 'kiri dan kanan')],
+  '右': [ex('Kun', '右', 'みぎ', 'migi', 'kanan'), ex('On', '左右', 'さゆう', 'sayū', 'kiri dan kanan')],
+  '中': [ex('Kun', '中', 'なか', 'naka', 'dalam'), ex('On', '中国', 'ちゅうごく', 'Chūgoku', 'Tiongkok')],
+  '外': [ex('Kun', '外', 'そと', 'soto', 'luar'), ex('On', '外国', 'がいこく', 'gaikoku', 'luar negeri')],
+  '北': [ex('Kun', '北', 'きた', 'kita', 'utara'), ex('On', '北口', 'きたぐち', 'kitaguchi', 'pintu utara')],
+  '南': [ex('Kun', '南', 'みなみ', 'minami', 'selatan'), ex('On', '南口', 'みなみぐち', 'minamiguchi', 'pintu selatan')],
+  '東': [ex('Kun', '東', 'ひがし', 'higashi', 'timur'), ex('On', '東京', 'とうきょう', 'Tōkyō', 'Tokyo')],
+  '西': [ex('Kun', '西', 'にし', 'nishi', 'barat'), ex('On', '西口', 'にしぐち', 'nishiguchi', 'pintu barat')],
+  '駅': [ex('On', '駅', 'えき', 'eki', 'stasiun'), ex('On', '駅前', 'えきまえ', 'ekimae', 'depan stasiun')],
+  '校': [ex('On', '学校', 'がっこう', 'gakkō', 'sekolah'), ex('On', '高校', 'こうこう', 'kōkō', 'SMA')],
+  '道': [ex('Kun', '道', 'みち', 'michi', 'jalan'), ex('On', '北海道', 'ほっかいどう', 'Hokkaidō', 'Hokkaido')],
+  '国': [ex('Kun', '国', 'くに', 'kuni', 'negara'), ex('On', '外国', 'がいこく', 'gaikoku', 'luar negeri')],
+  '学': [ex('Kun', '学ぶ', 'まなぶ', 'manabu', 'mempelajari'), ex('On', '学生', 'がくせい', 'gakusei', 'pelajar')],
+  '生': [ex('Kun', '生まれる', 'うまれる', 'umareru', 'lahir'), ex('On', '先生', 'せんせい', 'sensei', 'guru')],
+  '山': [ex('Kun', '山', 'やま', 'yama', 'gunung'), ex('On', '富士山', 'ふじさん', 'Fujisan', 'Gunung Fuji')],
+  '川': [ex('Kun', '川', 'かわ', 'kawa', 'sungai'), ex('On', '河川', 'かせん', 'kasen', 'aliran sungai')],
+  '田': [ex('Kun', '田んぼ', 'たんぼ', 'tanbo', 'sawah'), ex('On', '水田', 'すいでん', 'suiden', 'sawah berair')],
+  '空': [ex('Kun', '空', 'そら', 'sora', 'langit'), ex('On', '空港', 'くうこう', 'kūkō', 'bandara')],
+  '雨': [ex('Kun', '雨', 'あめ', 'ame', 'hujan'), ex('On', '雨天', 'うてん', 'uten', 'cuaca hujan')],
+  '電': [ex('On', '電車', 'でんしゃ', 'densha', 'kereta listrik'), ex('On', '電気', 'でんき', 'denki', 'listrik / lampu')],
+  '車': [ex('Kun', '車', 'くるま', 'kuruma', 'mobil'), ex('On', '電車', 'でんしゃ', 'densha', 'kereta listrik')],
+  '本': [ex('Kun', '山本', 'やまもと', 'Yamamoto', 'nama Yamamoto'), ex('On', '本', 'ほん', 'hon', 'buku')],
+  '書': [ex('Kun', '書く', 'かく', 'kaku', 'menulis'), ex('On', '辞書', 'じしょ', 'jisho', 'kamus')],
+  '語': [ex('Kun', '語る', 'かたる', 'kataru', 'bercerita'), ex('On', '日本語', 'にほんご', 'nihongo', 'bahasa Jepang')],
+  '天': [ex('Kun', '天の川', 'あまのがわ', 'amanogawa', 'galaksi Bima Sakti'), ex('On', '天気', 'てんき', 'tenki', 'cuaca')],
+  '気': [ex('On', '元気', 'げんき', 'genki', 'sehat / ceria'), ex('On', '天気', 'てんき', 'tenki', 'cuaca')],
+  // Kata Sifat & Warna
+  '大': [ex('Kun', '大きい', 'おおきい', 'ōkii', 'besar'), ex('On', '大学', 'だいがく', 'daigaku', 'universitas')],
+  '小': [ex('Kun', '小さい', 'ちいさい', 'chiisai', 'kecil'), ex('On', '小学校', 'しょうがっこう', 'shōgakkō', 'SD')],
+  '高': [ex('Kun', '高い', 'たかい', 'takai', 'tinggi / mahal'), ex('On', '高校', 'こうこう', 'kōkō', 'SMA')],
+  '安': [ex('Kun', '安い', 'やすい', 'yasui', 'murah'), ex('On', '安心', 'あんしん', 'anshin', 'lega / tenang')],
+  '新': [ex('Kun', '新しい', 'あたらしい', 'atarashii', 'baru'), ex('On', '新聞', 'しんぶん', 'shinbun', 'koran')],
+  '古': [ex('Kun', '古い', 'ふるい', 'furui', 'lama / tua'), ex('On', '中古', 'ちゅうこ', 'chūko', 'barang bekas')],
+  '白': [ex('Kun', '白い', 'しろい', 'shiroi', 'putih'), ex('On', '白紙', 'はくし', 'hakushi', 'kertas kosong')],
+  '長': [ex('Kun', '長い', 'ながい', 'nagai', 'panjang'), ex('On', '校長', 'こうちょう', 'kōchō', 'kepala sekolah')],
+  '多': [ex('Kun', '多い', 'おおい', 'ōi', 'banyak'), ex('On', '多分', 'たぶん', 'tabun', 'mungkin')],
+  '少': [ex('Kun', '少ない', 'すくない', 'sukunai', 'sedikit'), ex('On', '少年', 'しょうねん', 'shōnen', 'anak laki-laki')],
+  '黒': [ex('Kun', '黒い', 'くろい', 'kuroi', 'hitam'), ex('On', '黒板', 'こくばん', 'kokuban', 'papan tulis')],
+  '赤': [ex('Kun', '赤い', 'あかい', 'akai', 'merah'), ex('On', '赤道', 'せきどう', 'sekidō', 'garis khatulistiwa')],
+  '青': [ex('Kun', '青い', 'あおい', 'aoi', 'biru'), ex('On', '青年', 'せいねん', 'seinen', 'pemuda')],
+  // Kata Kerja Dasar N5
+  '見': [ex('Kun', '見る', 'みる', 'miru', 'melihat'), ex('On', '見学', 'けんがく', 'kengaku', 'kunjungan studi')],
+  '聞': [ex('Kun', '聞く', 'きく', 'kiku', 'mendengar'), ex('On', '新聞', 'しんぶん', 'shinbun', 'koran')],
+  '行': [ex('Kun', '行く', 'いく', 'iku', 'pergi'), ex('On', '銀行', 'ぎんこう', 'ginkō', 'bank')],
+  '帰': [ex('Kun', '帰る', 'かえる', 'kaeru', 'pulang'), ex('On', '帰国', 'きこく', 'kikoku', 'pulang ke negara asal')],
+  '食': [ex('Kun', '食べる', 'たべる', 'taberu', 'makan'), ex('On', '食事', 'しょくじ', 'shokuji', 'santapan / makan')],
+  '飲': [ex('Kun', '飲む', 'のむ', 'nomu', 'minum'), ex('On', '飲食', 'いんしょく', 'inshoku', 'makan dan minum')],
+  '買': [ex('Kun', '買う', 'かう', 'kau', 'membeli'), ex('On', '売買', 'ばいばい', 'baibai', 'jual beli')],
+  '読': [ex('Kun', '読む', 'よむ', 'yomu', 'membaca'), ex('On', '読書', 'どくしょ', 'dokusho', 'membaca buku')],
+  '話': [ex('Kun', '話す', 'はなす', 'hanasu', 'berbicara'), ex('On', '電話', 'でんわ', 'denwa', 'telepon')],
+  '休': [ex('Kun', '休む', 'やすむ', 'yasumu', 'istirahat / libur'), ex('On', '休日', 'きゅうじつ', 'kyūjitsu', 'hari libur')],
+  '入': [ex('Kun', '入る', 'はいる', 'hairu', 'masuk'), ex('On', '入学', 'にゅうがく', 'nyūgaku', 'masuk sekolah')],
+  '出': [ex('Kun', '出る', 'でる', 'deru', 'keluar'), ex('On', '出発', 'しゅっぱつ', 'shuppatsu', 'keberangkatan')],
+};

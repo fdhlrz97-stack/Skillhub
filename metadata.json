@@ -1,0 +1,6 @@
+{
+  "name": "JalurN5 — Belajar Bahasa Jepang",
+  "description": "Platform pembelajaran Bahasa Jepang interaktif berurutan dari nol mutlak hingga siap standar JLPT N5 dengan alur 3 langkah wajib, audio ja-JP, Bank Kosakata, dan backup progres JSON.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
